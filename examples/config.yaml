@@ -1,0 +1,13 @@
+# Connection string must be set outside the repo as MONGODB_URI.
+uri_env: MONGODB_URI
+policies:
+  - name: records
+    database: application_db
+    source: records
+    archive: records_archive
+    date_field: created_at
+    retention_months: 2
+    # Report-only threshold: 11 additional months (13 months total age).
+    archive_retention_months: 11
+    batch_size: 100
+    max_batches: 10
